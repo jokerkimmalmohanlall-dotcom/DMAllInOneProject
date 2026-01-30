@@ -1,0 +1,133 @@
+:root {
+    --primary-blue: #87CEEB; /* Sky Blue */
+    --glass-bg: rgba(0, 0, 0, 0.65);
+    --glass-blur: blur(12px);
+    --text-light: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: url('background.jpg.png') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Alignment - 3 Strips on LEFT, Name CENTER, Logo RIGHT */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: var(--glass-blur);
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+}
+
+.menu-container {
+    width: 60px; /* Gives the left side its own space */
+}
+
+.menu-icon {
+    font-size: 35px;
+    cursor: pointer;
+    color: var(--primary-blue);
+    display: inline-block;
+}
+
+.business-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.logo-container {
+    width: 60px; /* Matches menu-container for perfect centering */
+    text-align: right;
+}
+
+.logo-container img {
+    height: 75px;
+    border-radius: 30px;
+}
+
+/* The Mini Pop-Up Menu (appears on the left) */
+.hidden-nav {
+    display: none;
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: 200px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--primary-blue);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.hidden-nav a {
+    display: block;
+    color: white;
+    padding: 15px 20px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+    font-weight: 500;
+}
+
+.hidden-nav a:hover {
+    background: var(--primary-blue);
+    color: rgb(168, 164, 164);
+}
+
+.show-menu { display: block !important; }
+
+/* Content & Layout */
+.content-box {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    margin: 40px 20px;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(135, 206, 235, 0.3);
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    margin: 12px;
+    background: var(--primary-blue);
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: 0.3s transform;
+}
+
+.btn:active { transform: scale(0.95); }
+
+/* The Blurred Footer */
+footer {
+    margin-top: auto;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(20px);
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid rgba(135, 206, 235, 0.2);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+}
